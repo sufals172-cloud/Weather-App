@@ -1,0 +1,428 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(37, 99, 235, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(14, 116, 144, 0.18),
+            transparent 35%
+        ),
+        #070d18;
+
+    color: #ffffff;
+}
+
+
+/* Main App */
+
+.weather-app {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 32px;
+
+    border-radius: 24px;
+
+    background: rgba(15, 31, 52, 0.88);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.06);
+
+    text-align: center;
+}
+
+
+/* Heading */
+
+.weather-app h1 {
+    margin-bottom: 28px;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    color: #f8fafc;
+}
+
+
+/* Search */
+
+.search-box {
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 12px;
+
+    outline: none;
+
+    background: #1e2b3e;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    transition: 0.25s;
+}
+
+.search-box input::placeholder {
+    color: #94a3b8;
+}
+
+.search-box input:focus {
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+
+/* Button */
+
+.search-box button {
+    padding: 14px 21px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #38bdf8,
+        #2563eb
+    );
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.search-box button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 22px rgba(37, 99, 235, 0.35);
+}
+
+.search-box button:active {
+    transform: translateY(0);
+}
+
+.search-box button:disabled {
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* Weather Result */
+
+#weatherResult {
+    padding: 24px 20px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+
+/* Main Weather */
+
+.weather-main {
+    text-align: center;
+}
+
+#weatherIcon {
+    width: 80px;
+    height: 80px;
+
+    object-fit: contain;
+
+    margin-bottom: 5px;
+}
+
+#cityName {
+    margin-bottom: 8px;
+
+    font-size: 27px;
+    font-weight: 600;
+
+    color: #f8fafc;
+}
+
+#temperature {
+    margin-bottom: 5px;
+
+    font-size: 60px;
+    font-weight: 700;
+
+    letter-spacing: -2px;
+
+    color: #ffffff;
+}
+
+#description {
+    margin-bottom: 24px;
+
+    font-size: 16px;
+
+    color: #94a3b8;
+
+    text-transform: capitalize;
+}
+
+
+/* Details */
+
+.weather-details {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+.detail-card {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 16px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    text-align: left;
+
+    transition: 0.25s;
+}
+
+.detail-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+
+    transform: translateY(-2px);
+}
+
+.detail-card span {
+    margin-bottom: 7px;
+
+    font-size: 12px;
+
+    color: #8190a5;
+}
+
+.detail-card strong {
+    font-size: 17px;
+
+    font-weight: 600;
+
+    color: #e2e8f0;
+}
+
+
+/* Footer */
+
+footer {
+    margin-top: 22px;
+    padding-top: 16px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    font-size: 12px;
+
+    color: #64748b;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer span {
+    color: #cbd5e1;
+
+    font-weight: 600;
+}
+
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .weather-app {
+        padding: 24px 20px;
+
+        border-radius: 20px;
+    }
+
+    .weather-app h1 {
+        font-size: 28px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    #temperature {
+        font-size: 52px;
+    }
+
+    .weather-details {
+        gap: 10px;
+    }
+
+    .detail-card {
+        padding: 14px;
+    }
+}
+
+
+/* =================================
+   LOADING ANIMATION
+================================= */
+
+.loading {
+    opacity: 0.6;
+    animation: loadingPulse 1s infinite;
+}
+
+@keyframes loadingPulse {
+
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(0.98);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+}
+
+
+/* =================================
+   SUCCESS ANIMATION
+================================= */
+
+.success-animation {
+    animation: successAppear 0.5s ease;
+}
+
+@keyframes successAppear {
+
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   ERROR ANIMATION
+================================= */
+
+.error-animation {
+    animation: errorShake 0.5s ease;
+}
+
+@keyframes errorShake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-8px);
+    }
+
+    40% {
+        transform: translateX(8px);
+    }
+
+    60% {
+        transform: translateX(-6px);
+    }
+
+    80% {
+        transform: translateX(6px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* =================================
+   DISABLED SEARCH BUTTON
+================================= */
+
+.search-box button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
